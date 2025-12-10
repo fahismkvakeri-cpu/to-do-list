@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List web</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      height: 100vh;
+    }
+    .todo-container {
+      background: white;
+      margin-top: 50px;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 10px #000000;
+      width: 300px;
+    }
+    h2 {
+      text-align: center;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      
+      
+    }
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      background: #000000;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      box-shadow: 0px 10px 20px#000000;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+      
+    }
+    li {
+      background: #f9f9f9;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      border :1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+    }
+    li.done {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .remove {
+      color: red;
+      cursor: pointer;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="todo-container">
+    <h2>My To-Do List</h2>
+    <input type="text" id="taskInput" placeholder="Enter a task...">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      const taskInput = document.getElementById("taskInput");
+      const taskText = taskInput.value.trim();
+      if (taskText === "") return;
+
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span onclick="toggleDone(this)">${taskText}</span>
+        <span class="remove" onclick="removeTask(this)">×</span>
+      `;
+      document.getElementById("taskList").appendChild(li);
+      taskInput.value = "";
+    }
+
+    function toggleDone(element) {
+      element.parentElement.classList.toggle("done");
+    }
+
+    function removeTask(element) {
+      element.parentElement.remove();
+    }
+  </script>
+</body>
+</html>
